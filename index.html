@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academia de Parceiros · Braz Móvel e ITTV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1440; --navy-2:#101d54; --navy-3:#1a2c80;
+  --royal:#3245E8; --royal-d:#2336c4; --royal-soft:#eaedff;
+  --ittv:#7c3aed; --ittv-2:#6025c9; --ittv-soft:#f0e9fe;
+  --gold:#FFC319;
+  --bg:#eef3f9; --surface:#ffffff; --line:#e7eef6; --ink:#0f1f33; --muted:#6b7c93;
+  --ok:#16a34a; --ok-soft:#dcfce7; --warn:#f59e0b; --warn-soft:#fef3c7; --bad:#ef4444; --bad-soft:#fee2e2;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 1px 2px rgba(16,31,51,.06),0 10px 30px rgba(16,31,51,.06);
+  --shadow-lg:0 20px 60px rgba(16,31,51,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{display:block}
+.mono{font-family:'JetBrains Mono',monospace}
+.ic{width:19px;height:19px;flex-shrink:0;display:inline-block;vertical-align:-3px}
+.ic-sm{width:15px;height:15px;vertical-align:-2px}
+.ic-lg{width:24px;height:24px}
+[data-brand="braz"]{--brand:var(--royal);--brand-2:var(--royal-d);--brand-deep:#0a1352;--brand-accent:var(--gold);--brand-soft:var(--royal-soft)}
+[data-brand="ittv"]{--brand:var(--ittv);--brand-2:var(--ittv-2);--brand-deep:#3b1d75;--brand-accent:var(--ittv);--brand-soft:var(--ittv-soft)}
+.brand-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--brand-soft);color:var(--brand-2)}
+
+/* logos de marca */
+.cobrand-login{position:relative;z-index:1}
+.cobrand-login img{width:248px;max-width:64%;height:auto;display:block}
+
+/* ---------- LOGIN ---------- */
+.login{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
+.login__brand{background:linear-gradient(155deg,#070d28,var(--navy) 48%,var(--navy-3));color:#fff;padding:52px 56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.login__brand::after{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(50,69,232,.25),transparent 70%);right:-200px;bottom:-220px}
+.login__brand::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.18),transparent 70%);left:-120px;top:-90px}
+.login__brand .cobrand-login{margin-bottom:8px}
+.login__pitch{position:relative;z-index:1;max-width:460px}
+.login__pitch .kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8ea2ff;margin-bottom:16px}
+.login__pitch h1{font-size:38px;font-weight:900;line-height:1.08;letter-spacing:-.02em;margin-bottom:18px}
+.login__pitch p{font-size:16.5px;opacity:.86;line-height:1.6}
+.login__feats{position:relative;z-index:1;display:flex;flex-direction:column;gap:15px}
+.login__feats div{display:flex;align-items:center;gap:13px;font-weight:600;font-size:15px}
+.login__feats .ico{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#a9b8ff;border:1px solid rgba(255,255,255,.08)}
+.login__form{display:flex;flex-direction:column;justify-content:center;padding:56px;max-width:540px}
+.login__form h2{font-size:27px;font-weight:800;letter-spacing:-.01em}
+.login__form .sub{color:var(--muted);margin:7px 0 30px}
+.field{margin-bottom:17px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#334a63}
+.field input{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;transition:.15s;background:#fafcff;font-family:inherit}
+.field input:focus{outline:none;border-color:var(--royal);box-shadow:0 0 0 4px var(--royal-soft);background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:700;font-size:15px;transition:.15s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn .ic{width:17px;height:17px;vertical-align:middle}
+.btn-primary{background:var(--royal);color:#fff}
+.btn-primary:hover{background:var(--royal-d)}
+.btn-brand{background:var(--brand);color:#fff}
+.btn-brand:hover{filter:brightness(.93)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:#c9d8e8;background:#fafcff}
+.btn-block{width:100%}
+.btn-sm{padding:8px 13px;font-size:13px;border-radius:10px}
+.btn-sm .ic{width:15px;height:15px}
+.login__demos{margin-top:24px;border-top:1px dashed var(--line);padding-top:22px}
+.login__demos .lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:13px}
+.demo-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.demo-btn{border:1.5px solid var(--line);border-radius:14px;padding:15px;text-align:left;transition:.15s;background:#fff;display:flex;gap:12px;align-items:flex-start}
+.demo-btn:hover{border-color:var(--royal);box-shadow:var(--shadow)}
+.demo-btn .di{width:36px;height:36px;border-radius:10px;background:var(--royal-soft);color:var(--royal);display:grid;place-items:center;flex-shrink:0}
+.demo-btn b{display:block;font-size:14px}
+.demo-btn span{font-size:12px;color:var(--muted);line-height:1.4}
+
+/* ---------- APP SHELL ---------- */
+.shell{display:grid;grid-template-columns:262px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,var(--navy),#070d28);padding:22px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;color:#cdd6f5}
+.side__brand{padding:6px 8px 16px}
+.side__brand img{width:156px;max-width:100%;height:auto;display:block}
+.side__lbl{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5e6ba6;padding:0 10px 12px}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav__sec{font-size:10.5px;font-weight:700;color:#5e6ba6;text-transform:uppercase;letter-spacing:.08em;padding:16px 12px 7px}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;color:#bcc6ee;font-weight:600;font-size:14px;transition:.13s;cursor:pointer}
+.nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav a.active{background:var(--royal);color:#fff;box-shadow:0 8px 20px rgba(50,69,232,.4)}
+.nav a .ic{width:18px;height:18px}
+.side__user{margin-top:auto;padding:11px;border-radius:14px;background:rgba(255,255,255,.06);display:flex;align-items:center;gap:11px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--royal),var(--ittv));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex-shrink:0}
+.side__user b{font-size:13px;display:block;line-height:1.2;color:#fff}
+.side__user span{font-size:11px;color:#8b96c9}
+.main{padding:32px 40px;max-width:1180px;width:100%}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;gap:16px;flex-wrap:wrap}
+.topbar h1{font-size:25px;font-weight:800;letter-spacing:-.02em}
+.crumb{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:6px;cursor:pointer;width:fit-content}
+.crumb:hover{color:var(--royal)}
+
+/* ---------- CARDS / GRID ---------- */
+.grid{display:grid;gap:18px}
+.cards-3{grid-template-columns:repeat(3,1fr)}
+.cards-2{grid-template-columns:repeat(2,1fr)}
+.cards-4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:22px}
+.kpi{padding:20px 22px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.kpi .t{font-size:12.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:9px}
+.kpi .v{font-size:32px;font-weight:800;margin-top:10px;letter-spacing:-.02em}
+.kpi .v small{font-size:15px;color:var(--muted);font-weight:600}
+.kpi .ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center}
+
+.trail{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);transition:.18s;cursor:pointer}
+.trail:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.trail.locked{cursor:not-allowed;opacity:.94}
+.trail__top{padding:22px;background:linear-gradient(135deg,var(--brand-deep),var(--brand));color:#fff;position:relative;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
+.trail__logo{align-self:flex-start}
+.trail__logo img{height:50px;width:auto;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.2))}
+.trail__top .meta{font-size:12.5px;opacity:.92;font-weight:600;display:flex;align-items:center;gap:7px}
+.trail__top .lock{position:absolute;top:16px;right:16px;background:rgba(0,0,0,.28);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;display:flex;gap:6px;align-items:center}
+.trail__body{padding:18px 22px 22px}
+.trail__body h3{font-size:18px;font-weight:800;margin-bottom:3px}
+.trail__body .d{font-size:13.5px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+.bar{height:9px;border-radius:99px;background:var(--bg);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--brand);transition:width .6s cubic-bezier(.4,0,.2,1)}
+.trail__foot{display:flex;justify-content:space-between;align-items:center;margin-top:13px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.trail__foot b{color:var(--brand-2);font-size:13px;display:flex;align-items:center;gap:5px}
+
+.modlist{display:flex;flex-direction:column;gap:14px}
+.mod{display:flex;gap:16px;align-items:stretch}
+.mod__rail{display:flex;flex-direction:column;align-items:center;width:34px;flex-shrink:0}
+.mod__dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:#fff;border:2px solid var(--line);color:var(--muted);z-index:1}
+.mod__dot.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.mod__dot.curr{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 0 0 5px var(--brand-soft)}
+.mod__line{flex:1;width:2px;background:var(--line);margin:2px 0}
+.mod__card{flex:1;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:4px}
+.mod__card.locked{opacity:.7}
+.mod__head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.mod__head h4{font-size:16.5px;font-weight:800}
+.mod__head .tag{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:8px;background:var(--bg);color:var(--muted);display:flex;align-items:center;gap:5px}
+.mod__lessons{margin-top:14px;display:flex;flex-direction:column;gap:2px}
+.lrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;cursor:pointer;transition:.12s}
+.lrow:hover{background:var(--bg)}
+.lrow .lic{width:30px;height:30px;border-radius:9px;background:var(--brand-soft);color:var(--brand-2);display:grid;place-items:center;flex-shrink:0}
+.lrow.done .lic{background:var(--ok-soft);color:var(--ok)}
+.lrow .lt{flex:1;min-width:0}
+.lrow .lt b{font-size:14px;font-weight:600;display:block}
+.lrow .lt span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.lrow .chev{color:var(--muted);display:flex}
+.examrow{margin-top:12px;border-top:1px dashed var(--line);padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.examrow .ei{display:flex;align-items:center;gap:11px}
+.examrow .eic{width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center}
+.examrow b{font-size:14.5px;font-weight:700;display:block}
+.examrow span{font-size:12.5px;color:var(--muted)}
+
+.player{aspect-ratio:16/9;border-radius:var(--radius);background:linear-gradient(135deg,var(--brand-deep),var(--brand));position:relative;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.player::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 72% 18%,rgba(255,255,255,.16),transparent 60%)}
+.player .play{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.96);display:grid;place-items:center;box-shadow:0 12px 40px rgba(0,0,0,.3);z-index:1;transition:.2s;color:var(--brand)}
+.player:hover .play{transform:scale(1.08)}
+.player .pbar{position:absolute;left:0;right:0;bottom:0;height:42px;background:linear-gradient(transparent,rgba(0,0,0,.5));display:flex;align-items:center;gap:10px;padding:0 16px;z-index:1;color:#fff}
+.player .pbar .track{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.3)}
+.player .pbar .track i{display:block;width:0;height:100%;border-radius:9px;background:#fff;transition:width .3s}
+.player .ov{position:absolute;left:22px;top:20px;color:#fff;z-index:1}
+.player .ov b{font-size:15px;font-weight:700;display:block;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.player.playing .play{display:none}
+.player .live{display:none;z-index:1;color:#fff;text-align:center;max-width:80%}
+.player.playing .live{display:block}
+.player.playing .pbar .track i{width:38%}
+.material{display:flex;align-items:center;gap:13px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:#fff;transition:.13s;cursor:pointer}
+.material:hover{border-color:var(--brand);background:var(--brand-soft)}
+.material .pic{width:36px;height:44px;border-radius:7px;background:var(--bad-soft);color:var(--bad);display:grid;place-items:center;font-size:10px;font-weight:800;flex-shrink:0;letter-spacing:.03em}
+.material .mt{flex:1;min-width:0}
+.material .mt b{font-size:13.5px;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.material .mt span{font-size:12px;color:var(--muted)}
+
+.q{padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-bottom:16px;box-shadow:var(--shadow)}
+.q .qn{font-size:11.5px;font-weight:800;color:var(--brand-2);letter-spacing:.05em}
+.q h4{font-size:16.5px;font-weight:700;margin:6px 0 16px}
+.opt{display:flex;align-items:center;gap:13px;padding:13px 15px;border:1.5px solid var(--line);border-radius:13px;margin-bottom:9px;cursor:pointer;transition:.12s;font-size:14.5px;font-weight:500}
+.opt:hover{border-color:var(--brand);background:var(--brand-soft)}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft);font-weight:600}
+.opt .rd{width:22px;height:22px;border-radius:50%;border:2px solid #c9d8e8;flex-shrink:0;display:grid;place-items:center;transition:.12s}
+.opt.sel .rd{border-color:var(--brand);background:var(--brand)}
+.opt.sel .rd::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+
+.gauge{width:160px;height:160px;border-radius:50%;display:grid;place-items:center;margin:0 auto;position:relative}
+.gauge .inner{width:124px;height:124px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.gauge .inner b{font-size:40px;font-weight:900;line-height:1}
+.gauge .inner span{font-size:12px;color:var(--muted);font-weight:600}
+
+.nps__scale{display:flex;gap:7px;flex-wrap:wrap}
+.nps__scale button{width:42px;height:42px;border-radius:11px;border:1.5px solid var(--line);font-weight:800;font-size:15px;background:#fff;transition:.12s;color:#445}
+.nps__scale button:hover{transform:translateY(-2px)}
+.nps__scale button.sel{color:#fff;transform:translateY(-2px)}
+.nps__legend{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:600;margin-top:9px}
+
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px}
+.b-ok{background:var(--ok-soft);color:#15803d}
+.b-warn{background:var(--warn-soft);color:#b45309}
+.b-bad{background:var(--bad-soft);color:#b91c1c}
+.b-neutral{background:var(--bg);color:var(--muted)}
+.note{font-weight:800;font-family:'JetBrains Mono',monospace}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.d-ok{background:var(--ok)}.d-warn{background:var(--warn)}.d-bad{background:var(--bad)}
+
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.tbl th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;padding:14px 18px;background:#fafcff;border-bottom:1px solid var(--line)}
+.tbl td{padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr.clk{cursor:pointer;transition:.1s}
+.tbl tr.clk:hover{background:var(--bg)}
+.miniava{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;flex-shrink:0}
+.who{display:flex;align-items:center;gap:11px}
+.who b{font-size:13.5px;font-weight:600;display:block;line-height:1.2}
+.who span{font-size:11.5px;color:var(--muted)}
+.barmini{width:88px;height:7px;border-radius:99px;background:var(--bg);overflow:hidden;display:inline-block;vertical-align:middle}
+.barmini>i{display:block;height:100%;background:var(--royal)}
+.tchip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:7px}
+.tchip.braz{background:var(--royal-soft);color:var(--royal-d)}
+.tchip.ittv{background:var(--ittv-soft);color:var(--ittv-2)}
+
+.modal-bg{position:fixed;inset:0;background:rgba(10,20,40,.55);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:100;padding:24px;animation:fade .15s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{background:#fff;border-radius:22px;max-width:600px;width:100%;max-height:90vh;overflow:auto;box-shadow:var(--shadow-lg);animation:pop .2s}
+@keyframes pop{from{transform:scale(.96) translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.modal__head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:1}
+.modal__head h3{font-size:18px;font-weight:800}
+.modal__head .x{width:34px;height:34px;border-radius:10px;background:var(--bg);display:grid;place-items:center;color:var(--muted)}
+.modal__head .x:hover{background:var(--line)}
+.modal__body{padding:24px}
+.modal__foot{padding:16px 24px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:0;background:#fff}
+textarea,select,.inp{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:14.5px;font-family:inherit;background:#fafcff;transition:.15s;resize:vertical}
+textarea:focus,select:focus,.inp:focus{outline:none;border-color:var(--royal);box-shadow:0 0 0 4px var(--royal-soft);background:#fff}
+
+.row{display:flex;gap:12px;align-items:center}
+.between{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.mt8{margin-top:8px}.mt16{margin-top:16px}.mt24{margin-top:24px}
+.mb6{margin-bottom:6px}.mb16{margin-bottom:16px}.mb24{margin-bottom:24px}
+.muted{color:var(--muted)}
+.sec-title{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:13px;display:flex;align-items:center;gap:8px}
+.hint{background:var(--royal-soft);border:1px solid #c7cffb;color:#2336c4;border-radius:13px;padding:13px 16px;font-size:13px;font-weight:500;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.tag-soft{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:7px;background:var(--brand-soft);color:var(--brand-2)}
+.suggest{border:1.5px solid var(--warn);background:var(--warn-soft);border-radius:14px;padding:16px 18px}
+.suggest b{color:#b45309;display:flex;align-items:center;gap:8px}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 22px;border-radius:13px;font-weight:600;font-size:14px;box-shadow:var(--shadow-lg);z-index:200;animation:up .25s;display:flex;align-items:center;gap:9px}
+@keyframes up{from{transform:translate(-50%,16px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.addbtn{border:1.5px dashed #c2cfe0;border-radius:13px;padding:13px;width:100%;color:var(--royal);font-weight:700;font-size:14px;transition:.13s;display:flex;align-items:center;justify-content:center;gap:8px}
+.addbtn:hover{border-color:var(--royal);background:var(--royal-soft)}
+.dropzone{border:2px dashed #c2cfe0;border-radius:14px;padding:26px;text-align:center;cursor:pointer;transition:.15s;background:#fafcff}
+.dropzone:hover{border-color:var(--royal);background:var(--royal-soft)}
+.dropzone .dzi{width:46px;height:46px;border-radius:12px;background:var(--royal-soft);color:var(--royal);display:grid;place-items:center;margin:0 auto 10px}
+.videofile{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1.5px solid var(--ok);background:var(--ok-soft);border-radius:13px}
+.videofile .vi{width:38px;height:38px;border-radius:10px;background:#fff;color:var(--ok);display:grid;place-items:center;flex-shrink:0}
+@media(max-width:980px){.shell{grid-template-columns:1fr}.side{display:none}.cards-3,.cards-4{grid-template-columns:1fr 1fr}.login{grid-template-columns:1fr}.login__brand{display:none}.main{padding:24px}}
+@media(max-width:640px){.cards-3,.cards-4,.cards-2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ============================================================
+   ACADEMIA DE PARCEIROS · Braz Móvel e ITTV
+   protótipo navegável (dados de exemplo)
+   ============================================================ */
+
+const ASSETS={combo:'assets/logo-braz-ittv-branca.png',brazW:'assets/braz-branca.png',ittvW:'assets/ittv-branca.png'};
+
+/* ---------- ÍCONES (SVG traçado, sem emoji) ---------- */
+const ICONS={
+  home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  chart:'<path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6" rx="1"/><rect x="12" y="7" width="3" height="10" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/>',
+  trending:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  video:'<path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+  play:'<polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+  check:'<polyline points="20 6 9 17 4 12"/>',
+  checkc:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  chev:'<polyline points="9 18 15 12 9 6"/>',
+  clipboard:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/>',
+  star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  alert:'<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  pencil:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  bulb:'<path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>',
+  message:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  aleft:'<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+  aright:'<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+  award:'<circle cx="12" cy="8" r="6"/><path d="M15.5 12.5 17 22l-5-3-5 3 1.5-9.5"/>',
+  cap:'<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><polyline points="9 12 11 14 15 10"/>',
+  layers:'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+  refresh:'<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
+  film:'<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="3" x2="7" y2="21"/><line x1="17" y1="3" x2="17" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>',
+};
+function ic(n,cls){return `<svg class="ic ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</svg>`}
+
+/* ---------- BANCO DE DADOS (mock em memória) ---------- */
+const DB={
+  trilhas:[
+    {id:'braz',nome:'Braz Móvel',cor:'braz',desc:'Operação completa de parceiro: ativação, planos, vendas e comissão.',
+     modulos:[
+       {id:'b1',titulo:'Boas-vindas e Visão Geral',aulas:[
+          {id:'b1a1',titulo:'O que é a Braz Móvel e como funciona a parceria',dur:'8 min',tema:'Visão geral',desc:'Apresentação da Braz Móvel, o modelo de parceria e o que você ganha sendo parceiro.',video:'aula-boas-vindas.mp4',mat:[{n:'Guia do Parceiro Braz.pdf',p:'1,4 MB'}]},
+          {id:'b1a2',titulo:'Conhecendo o portal do parceiro',dur:'11 min',tema:'Portal',desc:'Tour pelo painel: onde ativar chip, acompanhar vendas e ver comissão.',video:'tour-portal.mp4',mat:[{n:'Mapa do Portal.pdf',p:'820 KB'}]},
+       ],prova:{corte:7,perguntas:[
+          {e:'Qual é o principal benefício de ser parceiro Braz Móvel?',o:['Renda recorrente por cada cliente ativo','Pagar mensalidade fixa','Nenhum benefício'],c:0,tema:'Visão geral'},
+          {e:'Onde o parceiro acompanha as vendas?',o:['No portal do parceiro','Por carta','Não é possível acompanhar'],c:0,tema:'Portal'},
+          {e:'A parceria Braz tem custo de adesão mensal obrigatório?',o:['Não, o parceiro ganha por ativação','Sim, R$500 por mês','Sim, R$50 por dia'],c:0,tema:'Visão geral'},
+       ]}},
+       {id:'b2',titulo:'Ativação de Chip e Planos',aulas:[
+          {id:'b2a1',titulo:'Como ativar um chip passo a passo',dur:'14 min',tema:'Ativação',desc:'Fluxo completo de ativação no portal, do cadastro ao chip funcionando.',video:'ativacao-chip.mp4',mat:[{n:'Checklist de Ativação.pdf',p:'640 KB'},{n:'Documentos necessários.pdf',p:'310 KB'}]},
+          {id:'b2a2',titulo:'Planos e benefícios da rede Vivo',dur:'10 min',tema:'Planos',desc:'Os planos disponíveis, franquias de internet e bônus para o cliente.',video:'planos-vivo.mp4',mat:[{n:'Tabela de Planos.pdf',p:'1,1 MB'}]},
+          {id:'b2a3',titulo:'Portabilidade: trazer o número de outra operadora',dur:'9 min',tema:'Portabilidade',desc:'Como fazer a portabilidade sem o cliente perder o número.',video:'portabilidade.mp4',mat:[{n:'Guia de Portabilidade.pdf',p:'560 KB'}]},
+       ],prova:{corte:7,perguntas:[
+          {e:'O que é necessário para ativar um chip?',o:['Cadastro do cliente e documento','Apenas o número de telefone','Nada, é automático'],c:0,tema:'Ativação'},
+          {e:'A portabilidade permite ao cliente:',o:['Manter o mesmo número','Trocar de número obrigatoriamente','Ficar sem número por 30 dias'],c:0,tema:'Portabilidade'},
+          {e:'Os planos Braz usam a cobertura de qual rede?',o:['Vivo','Nenhuma rede','Apenas Wi-Fi'],c:0,tema:'Planos'},
+          {e:'Quanto tempo leva uma ativação bem feita?',o:['Minutos, seguindo o checklist','Vários meses','Não é possível ativar'],c:0,tema:'Ativação'},
+       ]}},
+       {id:'b3',titulo:'Vendas e Atendimento',aulas:[
+          {id:'b3a1',titulo:'Abordagem e argumentos de venda',dur:'12 min',tema:'Vendas',desc:'Como abordar, gerar interesse e apresentar o plano certo para cada cliente.',video:'argumentos-venda.mp4',mat:[{n:'Script de Vendas.pdf',p:'480 KB'}]},
+          {id:'b3a2',titulo:'Resolvendo as dúvidas mais comuns',dur:'10 min',tema:'Atendimento',desc:'As objeções mais frequentes e como respondê-las com segurança.',video:'objecoes.mp4',mat:[{n:'Quebra de Objeções.pdf',p:'520 KB'}]},
+       ],prova:{corte:7,perguntas:[
+          {e:'O melhor argumento de venda parte de:',o:['Entender a necessidade do cliente','Empurrar o plano mais caro','Falar mal da concorrência'],c:0,tema:'Vendas'},
+          {e:'Diante de uma objeção, o parceiro deve:',o:['Responder com segurança e dados','Ignorar o cliente','Encerrar a conversa'],c:0,tema:'Atendimento'},
+       ]}},
+       {id:'b4',titulo:'Financeiro e Comissão',aulas:[
+          {id:'b4a1',titulo:'Como e quando você recebe sua comissão',dur:'7 min',tema:'Comissão',desc:'Regras de comissionamento, prazos de pagamento e como acompanhar.',video:'comissao.mp4',mat:[{n:'Regras de Comissão.pdf',p:'390 KB'}]},
+       ],prova:{corte:7,perguntas:[
+          {e:'A comissão do parceiro é paga:',o:['Conforme as ativações e regras do programa','Nunca','Só no fim do ano sem regra'],c:0,tema:'Comissão'},
+       ]}},
+     ]},
+    {id:'ittv',nome:'ITTV',cor:'ittv',desc:'Tudo sobre o ITTV Plus: produto, instalação e como vender.',
+     modulos:[
+       {id:'t1',titulo:'Conhecendo o ITTV',aulas:[
+          {id:'t1a1',titulo:'O que é o ITTV Plus',dur:'9 min',tema:'Produto',desc:'A plataforma de TV e streaming, canais, apps e diferenciais.',video:'ittv-intro.mp4',mat:[{n:'Apresentação ITTV.pdf',p:'1,8 MB'}]},
+          {id:'t1a2',titulo:'Aparelhos, apps e instalação',dur:'12 min',tema:'Instalação',desc:'Em quais aparelhos funciona e como orientar a instalação do cliente.',video:'ittv-instalacao.mp4',mat:[{n:'Guia de Instalação.pdf',p:'970 KB'}]},
+       ],prova:{corte:7,perguntas:[
+          {e:'O ITTV Plus funciona em:',o:['TV, celular e outros aparelhos','Apenas em rádio','Apenas em papel'],c:0,tema:'Produto'},
+          {e:'A instalação para o cliente é:',o:['Simples, seguindo o guia','Impossível','Feita só pela fábrica'],c:0,tema:'Instalação'},
+       ]}},
+       {id:'t2',titulo:'Vendendo o ITTV',aulas:[
+          {id:'t2a1',titulo:'Pacotes, combos e preços',dur:'11 min',tema:'Pacotes',desc:'Como montar combos de internet com ITTV e apresentar o valor.',video:'ittv-combos.mp4',mat:[{n:'Tabela de Combos.pdf',p:'730 KB'}]},
+          {id:'t2a2',titulo:'Argumentos para fechar a venda',dur:'8 min',tema:'Vendas',desc:'Os gatilhos certos para o cliente escolher o combo com ITTV.',video:'ittv-fechamento.mp4',mat:[{n:'Argumentário ITTV.pdf',p:'410 KB'}]},
+       ],prova:{corte:7,perguntas:[
+          {e:'O combo com ITTV entrega mais valor porque:',o:['Junta internet e TV num só pacote','É mais caro','Não tem diferença'],c:0,tema:'Pacotes'},
+       ]}},
+     ]},
+  ],
+  colaboradores:[
+    {id:'me',nome:'Você (demo)',email:'voce@parceiro.com.br',liberadas:['braz','ittv'],ultimo:'agora',feito:['b1a1','b1a2','b2a1'],notas:{b1:8.5}},
+    {id:'c2',nome:'Marina Souza',email:'marina@parceirox.com',liberadas:['braz'],ultimo:'há 2 dias',feito:['b1a1','b1a2','b2a1','b2a2','b2a3','b3a1','b3a2','b4a1'],notas:{b1:9.0,b2:9.5,b3:9.0,b4:9.5}},
+    {id:'c3',nome:'Carlos Lima',email:'carlos@parceiroy.com',liberadas:['braz'],ultimo:'há 1 dia',feito:['b1a1','b1a2','b2a1','b2a2'],notas:{b1:8.0,b2:5.0}},
+    {id:'c4',nome:'Juliana Reis',email:'juliana@parceiroz.com',liberadas:['braz','ittv'],ultimo:'há 5 horas',feito:['b1a1','b1a2','t1a1','t1a2'],notas:{b1:7.5,t1:8.0}},
+    {id:'c5',nome:'Pedro Alves',email:'pedro@parceirow.com',liberadas:['ittv'],ultimo:'há 12 dias',feito:['t1a1'],notas:{}},
+    {id:'c6',nome:'Fernanda Dias',email:'fernanda@parceirov.com',liberadas:['braz'],ultimo:'ontem',feito:['b1a1','b1a2','b2a1','b2a2','b2a3'],notas:{b1:8.0,b2:7.5}},
+  ],
+};
+
+let S={perfil:null,view:'login',ctx:{},answers:{}};
+const COLORS=['#3245E8','#7c3aed','#0ea5e9','#16a34a','#f59e0b','#ef4444'];
+const me=()=>DB.colaboradores.find(c=>c.id==='me');
+const $=id=>document.getElementById(id);
+const app=()=>$('app');
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function go(view,ctx={}){S.view=view;S.ctx=ctx;render();window.scrollTo(0,0)}
+function toast(msg){const t=document.createElement('div');t.className='toast';t.innerHTML=ic('checkc')+esc(msg);document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function initial(n){return n.trim()[0].toUpperCase()}
+function trilha(id){return DB.trilhas.find(t=>t.id===id)}
+function modulo(tid,mid){return trilha(tid).modulos.find(m=>m.id===mid)}
+function aula(tid,aid){for(const m of trilha(tid).modulos){const a=m.aulas.find(x=>x.id===aid);if(a)return{a,m}}return null}
+function logoTrilha(t,cls){const src=t.cor==='braz'?ASSETS.brazW:ASSETS.ittvW;return `<span class="${cls} ${t.cor}"><img src="${src}" alt="${esc(t.nome)}"></span>`}
+
+function progresso(c,tid){const t=trilha(tid);let total=0,f=0;t.modulos.forEach(m=>{total+=m.aulas.length;m.aulas.forEach(a=>{if(c.feito.includes(a.id))f++})});return total?Math.round(f/total*100):0}
+function moduloAprovado(c,m){return (c.notas[m.id]||0)>=m.prova.corte}
+function moduloLiberado(c,t,idx){if(idx===0)return true;return moduloAprovado(c,t.modulos[idx-1])}
+function notaFinal(c,tid){const t=trilha(tid);const ns=t.modulos.map(m=>c.notas[m.id]).filter(n=>n!=null);if(!ns.length)return null;return ns.reduce((a,b)=>a+b,0)/ns.length}
+function dificuldades(c){const out=[];DB.trilhas.forEach(t=>{if(!c.liberadas.includes(t.id))return;t.modulos.forEach(m=>{const n=c.notas[m.id];if(n!=null&&n<m.prova.corte){out.push({trilha:t.id,modulo:m,temas:[...new Set(m.prova.perguntas.map(p=>p.tema))]})}})});return out}
+
+/* logo combinada branca (fundo escuro) */
+function coLock(ctx){
+  if(ctx==='login')return `<div class="cobrand-login"><img src="${ASSETS.combo}" alt="Braz Móvel e ITTV"></div>`;
+  return `<div class="side__brand"><img src="${ASSETS.combo}" alt="Braz Móvel e ITTV"></div>`;
+}
+
+/* ============================================================ LOGIN */
+function renderLogin(){
+  app().innerHTML=`
+  <div class="login">
+    <div class="login__brand">
+      ${coLock('login')}
+      <div class="login__pitch">
+        <div class="kicker">Academia de Parceiros</div>
+        <h1>Aprenda a operar e venda mais.</h1>
+        <p>Treinamento em vídeo das soluções Braz Móvel e ITTV, com material de apoio, prova ao final de cada etapa e o seu boletim de evolução.</p>
+      </div>
+      <div class="login__feats">
+        <div><span class="ico">${ic('video')}</span> Trilhas em vídeo por empresa</div>
+        <div><span class="ico">${ic('file')}</span> Material de apoio em cada aula</div>
+        <div><span class="ico">${ic('award')}</span> Provas e certificação por módulo</div>
+      </div>
+    </div>
+    <div class="login__form">
+      <h2>Entrar na plataforma</h2>
+      <p class="sub">Acesse com seu usuário e senha de parceiro.</p>
+      <div class="field"><label>Usuário ou e-mail</label><input id="lg-user" placeholder="voce@parceiro.com.br"></div>
+      <div class="field"><label>Senha</label><input id="lg-pass" type="password" placeholder="••••••••"></div>
+      <button class="btn btn-primary btn-block" onclick="enter('parceiro')">Entrar ${ic('aright')}</button>
+      <div class="login__demos">
+        <div class="lbl">Ver o protótipo nos dois perfis</div>
+        <div class="demo-row">
+          <button class="demo-btn" onclick="enter('parceiro')">
+            <span class="di">${ic('user')}</span><span><b>Sou Parceiro</b><span>Provedor que aprende a operar Braz e ITTV</span></span>
+          </button>
+          <button class="demo-btn" onclick="enter('admin')">
+            <span class="di">${ic('shield')}</span><span><b>Sou Administrador</b><span>Cadastrar conteúdo e acompanhar os parceiros</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function enter(p){S.perfil=p;go(p==='admin'?'a-painel':'c-home')}
+
+/* ============================================================ SHELL */
+function shell(active,bodyHTML){
+  const colab=S.perfil==='parceiro';
+  const u=colab?me():{nome:'Equipe Braz / ITTV',email:'admin'};
+  const nav=colab?[
+    {id:'c-home',ic:'home',t:'Minhas trilhas'},
+    {id:'c-boletim',ic:'chart',t:'Meu boletim'},
+  ]:[
+    {id:'a-painel',ic:'trending',t:'Acompanhamento'},
+    {id:'a-conteudo',ic:'video',t:'Gerenciar conteúdo'},
+    {id:'a-colaboradores',ic:'users',t:'Parceiros e acessos'},
+  ];
+  app().innerHTML=`
+  <div class="shell">
+    <aside class="side">
+      ${coLock('side')}
+      <div class="side__lbl">Academia de Parceiros</div>
+      <nav class="nav">
+        <div class="nav__sec">${colab?'Aprendizado':'Administração'}</div>
+        ${nav.map(n=>`<a class="${active===n.id?'active':''}" onclick="go('${n.id}')">${ic(n.ic)}${n.t}</a>`).join('')}
+        <div class="nav__sec">Conta</div>
+        <a onclick="logout()">${ic('logout')}Sair</a>
+      </nav>
+      <div class="side__user"><div class="avatar">${initial(u.nome)}</div><div><b>${esc(u.nome)}</b><span>${colab?'Parceiro':'Administrador'}</span></div></div>
+    </aside>
+    <main class="main">${bodyHTML}</main>
+  </div>`;
+}
+function logout(){S.perfil=null;go('login')}
+
+/* ============================================================ COLABORADOR · HOME */
+function viewCHome(){
+  const c=me();const difs=dificuldades(c);
+  let sugg='';
+  if(difs.length){const d=difs[0];sugg=`
+    <div class="suggest mb24">
+      <b>${ic('bulb')} Recomendado para você</b>
+      <div class="mt8" style="font-size:14px">Notamos dificuldade em <b>${d.temas.join(', ')}</b>. Vale rever o módulo <b>${esc(d.modulo.titulo)}</b> antes de seguir.
+      <button class="btn btn-ghost btn-sm" style="margin-left:8px" onclick="go('c-trilha',{tid:'${d.trilha}'})">Rever agora</button></div>
+    </div>`;}
+  const cards=DB.trilhas.map(t=>{
+    const liber=c.liberadas.includes(t.id);const pct=progresso(c,t.id);
+    const naulas=t.modulos.reduce((s,m)=>s+m.aulas.length,0);
+    return `<div class="trail ${liber?'':'locked'}" data-brand="${t.cor}" ${liber?`onclick="go('c-trilha',{tid:'${t.id}'})"`:''}>
+      <div class="trail__top">
+        ${liber?'':`<div class="lock">${ic('lock','ic-sm')} Liberada após fechamento</div>`}
+        ${logoTrilha(t,'trail__logo')}
+        <div class="meta">${ic('layers','ic-sm')} ${t.modulos.length} módulos · ${naulas} aulas</div>
+      </div>
+      <div class="trail__body">
+        <div class="d">${esc(t.desc)}</div>
+        <div class="bar"><i style="width:${liber?pct:0}%"></i></div>
+        <div class="trail__foot"><span>${liber?(pct===100?'Concluída':pct+'% concluído'):'Acesso bloqueado'}</span>${liber?`<b>${pct===100?'Ver certificado':'Continuar'} ${ic('aright','ic-sm')}</b>`:''}</div>
+      </div>
+    </div>`;}).join('');
+  shell('c-home',`
+    <div class="topbar"><div><h1>Olá! Bom te ver de volta</h1><p class="muted" style="margin-top:4px">Continue de onde parou ou comece uma nova trilha.</p></div></div>
+    ${sugg}<div class="grid cards-3">${cards}</div>`);
+}
+
+/* ============================================================ COLABORADOR · TRILHA */
+function viewCTrilha(){
+  const c=me();const t=trilha(S.ctx.tid);const pct=progresso(c,t.id);
+  const mods=t.modulos.map((m,idx)=>{
+    const lib=moduloLiberado(c,t,idx);const aprov=moduloAprovado(c,m);
+    const todasFeitas=m.aulas.every(a=>c.feito.includes(a.id));
+    const dotClass=aprov?'done':(lib?'curr':'');
+    const lessons=m.aulas.map(a=>{const done=c.feito.includes(a.id);
+      return `<div class="lrow ${done?'done':''}" ${lib?`onclick="go('c-aula',{tid:'${t.id}',aid:'${a.id}'})"`:''} style="${lib?'':'opacity:.5;cursor:not-allowed'}">
+        <div class="lic">${done?ic('check','ic-sm'):ic('play','ic-sm')}</div>
+        <div class="lt"><b>${esc(a.titulo)}</b><span>${ic('clock','ic-sm')} ${a.dur} · ${a.mat.length} material(is)</span></div>
+        <div class="chev">${ic('chev','ic-sm')}</div></div>`;}).join('');
+    const nota=c.notas[m.id];
+    const examState=aprov?`<span class="badge b-ok">${ic('check','ic-sm')} Aprovado · <span class="note">${nota.toFixed(1)}</span></span>`
+      :(nota!=null?`<span class="badge b-bad">Refazer · <span class="note">${nota.toFixed(1)}</span></span>`:`<span class="badge b-neutral">Pendente</span>`);
+    return `<div class="mod" data-brand="${t.cor}">
+      <div class="mod__rail"><div class="mod__dot ${dotClass}">${aprov?ic('check','ic-sm'):(idx+1)}</div>${idx<t.modulos.length-1?'<div class="mod__line"></div>':''}</div>
+      <div class="mod__card ${lib?'':'locked'}">
+        <div class="mod__head"><div><h4>${esc(m.titulo)}</h4><span class="muted" style="font-size:13px">${m.aulas.length} aulas</span></div>
+          ${lib?'':`<span class="tag">${ic('lock','ic-sm')} Conclua o anterior</span>`}</div>
+        ${lib?`<div class="mod__lessons">${lessons}</div>
+        <div class="examrow"><div class="ei"><div class="eic">${ic('clipboard')}</div><div><b>Prova do módulo</b><span>Nota mínima ${m.prova.corte.toFixed(1)} para avançar</span></div></div>
+          <div class="row">${examState}<button class="btn ${aprov?'btn-ghost':'btn-brand'} btn-sm" ${todasFeitas?'':'disabled style=opacity:.5'} onclick="event.stopPropagation();startProva('${t.id}','${m.id}')">${aprov?'Refazer':'Fazer prova'}</button></div></div>`:''}
+      </div></div>`;}).join('');
+  shell('c-home',`
+    <div class="topbar"><div><div class="crumb" onclick="go('c-home')">${ic('aleft','ic-sm')} Minhas trilhas</div>
+      <h1>${esc(t.nome)}</h1></div></div>
+    <div class="card pad mb24" data-brand="${t.cor}" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+      <div><div class="sec-title" style="margin:0">Seu progresso nesta trilha</div><div style="font-size:30px;font-weight:800" class="mono">${pct}%</div></div>
+      <div style="flex:1;min-width:200px"><div class="bar"><i style="width:${pct}%"></i></div></div></div>
+    <div class="modlist">${mods}</div>`);
+}
+
+/* ============================================================ COLABORADOR · AULA */
+function viewCAula(){
+  const c=me();const{tid,aid}=S.ctx;const{a,m}=aula(tid,aid);const t=trilha(tid);
+  const done=c.feito.includes(aid);
+  const idxA=m.aulas.findIndex(x=>x.id===aid);const prox=m.aulas[idxA+1];
+  const mats=a.mat.map(x=>`<div class="material" onclick="toast('Baixando ${esc(x.n)}')"><div class="pic">PDF</div><div class="mt"><b>${esc(x.n)}</b><span>${x.p}</span></div>${ic('download')}</div>`).join('');
+  shell('c-home',`<div data-brand="${t.cor}">
+    <div class="topbar"><div><div class="crumb" onclick="go('c-trilha',{tid:'${tid}'})">${ic('aleft','ic-sm')} ${esc(t.nome)} / ${esc(m.titulo)}</div><h1>${esc(a.titulo)}</h1></div></div>
+    <div class="grid" style="grid-template-columns:1.7fr 1fr;gap:24px;align-items:start">
+      <div>
+        <div class="player" id="player" onclick="playVideo()">
+          <div class="ov"><b>${esc(a.titulo)}</b></div>
+          <div class="play">${ic('play','ic-lg')}</div>
+          <div class="live">${ic('film','ic-lg')}<b style="font-size:15px;display:block;margin-top:6px">Reproduzindo a aula</b><div style="font-size:12px;opacity:.85;margin-top:4px">No sistema real, roda aqui o vídeo que o admin subiu na plataforma</div></div>
+          <div class="pbar">${ic('play','ic-sm')}<div class="track"><i></i></div><span style="font-size:12px" class="mono">${a.dur}</span></div>
+        </div>
+        <div class="card pad mt24"><div class="sec-title">Sobre esta aula</div><p style="font-size:14.5px;color:#33475c">${esc(a.desc)}</p></div>
+        <div class="mt24" id="aulaCTA">
+          ${done?`<div class="hint">${ic('checkc')} Você já concluiu esta aula.${prox?` <b style="cursor:pointer" onclick="go('c-aula',{tid:'${tid}',aid:'${prox.id}'})">Ir para a próxima</b>`:''}</div>`
+          :`<button class="btn btn-brand btn-block" onclick="concluirAula('${tid}','${aid}')">${ic('check')} Marcar aula como concluída</button>`}
+        </div>
+      </div>
+      <div>
+        <div class="card pad"><div class="sec-title">${ic('file','ic-sm')} Material de apoio</div><div class="grid" style="gap:10px">${mats||'<span class="muted">Sem materiais nesta aula.</span>'}</div></div>
+        <div class="card pad mt24"><div class="sec-title">Aulas do módulo</div>
+          ${m.aulas.map(x=>`<div class="lrow ${c.feito.includes(x.id)?'done':''}" onclick="go('c-aula',{tid:'${tid}',aid:'${x.id}'})" style="${x.id===aid?'background:var(--brand-soft)':''}"><div class="lic">${c.feito.includes(x.id)?ic('check','ic-sm'):ic('play','ic-sm')}</div><div class="lt"><b style="font-size:13px">${esc(x.titulo)}</b></div></div>`).join('')}</div>
+      </div>
+    </div></div>`);
+}
+function playVideo(){const p=$('player');if(p)p.classList.add('playing')}
+function concluirAula(tid,aid){const c=me();if(!c.feito.includes(aid))c.feito.push(aid);
+  npsModal('aula',()=>{toast('Aula concluída');const{m}=aula(tid,aid);const idx=m.aulas.findIndex(x=>x.id===aid);const prox=m.aulas[idx+1];if(prox)go('c-aula',{tid,aid:prox.id});else go('c-trilha',{tid})});}
+
+/* ============================================================ COLABORADOR · PROVA */
+function startProva(tid,mid){S.answers={};go('c-prova',{tid,mid})}
+function viewCProva(){
+  const{tid,mid}=S.ctx;const t=trilha(tid);const m=modulo(tid,mid);
+  const qs=m.prova.perguntas.map((p,i)=>`<div class="q" data-brand="${t.cor}"><div class="qn">PERGUNTA ${i+1} DE ${m.prova.perguntas.length}</div><h4>${esc(p.e)}</h4>
+      ${p.o.map((op,j)=>`<div class="opt ${S.answers[i]===j?'sel':''}" onclick="pick(${i},${j})"><span class="rd"></span>${esc(op)}</div>`).join('')}</div>`).join('');
+  shell('c-home',`<div data-brand="${t.cor}">
+    <div class="topbar"><div><div class="crumb" onclick="go('c-trilha',{tid:'${tid}'})">${ic('aleft','ic-sm')} ${esc(t.nome)} / ${esc(m.titulo)}</div>
+      <h1>${ic('clipboard')} Prova: ${esc(m.titulo)}</h1><p class="muted" style="margin-top:4px">Responda todas as perguntas. Você precisa de <b>${m.prova.corte.toFixed(1)}</b> para avançar.</p></div></div>
+    ${qs}<button class="btn btn-brand btn-block mt16" onclick="enviarProva('${tid}','${mid}')">Enviar prova ${ic('aright')}</button></div>`);
+}
+function pick(qi,oi){S.answers[qi]=oi;const card=document.querySelectorAll('.q')[qi];card.querySelectorAll('.opt').forEach((o,j)=>o.classList.toggle('sel',j===oi))}
+function enviarProva(tid,mid){const m=modulo(tid,mid);
+  if(Object.keys(S.answers).length<m.prova.perguntas.length){toast('Responda todas as perguntas');return}
+  let ok=0;const errados=[];m.prova.perguntas.forEach((p,i)=>{if(S.answers[i]===p.c)ok++;else errados.push(p.tema)});
+  const nota=Math.round(ok/m.prova.perguntas.length*100)/10;me().notas[mid]=nota;
+  npsModal('prova',()=>go('c-result',{tid,mid,nota,ok,total:m.prova.perguntas.length,errados:[...new Set(errados)]}));}
+function viewCResult(){
+  const{tid,mid,nota,ok,total,errados}=S.ctx;const t=trilha(tid);const m=modulo(tid,mid);
+  const aprov=nota>=m.prova.corte;const color=aprov?'var(--ok)':'var(--bad)';
+  const ring=`conic-gradient(${color} ${nota*36}deg, var(--bg) 0)`;
+  const tIdx=t.modulos.findIndex(x=>x.id===mid);const prox=t.modulos[tIdx+1];
+  shell('c-home',`<div data-brand="${t.cor}" style="max-width:620px;margin:0 auto">
+    <div class="card pad" style="text-align:center;padding:36px">
+      <div class="gauge" style="background:${ring}"><div class="inner"><b style="color:${color}">${nota.toFixed(1)}</b><span>de 10,0</span></div></div>
+      <h1 style="margin-top:22px;font-size:24px">${aprov?'Aprovado!':'Quase lá!'}</h1>
+      <p class="muted mt8">Você acertou <b>${ok} de ${total}</b> perguntas. Nota mínima: ${m.prova.corte.toFixed(1)}.</p>
+      ${aprov?`<div class="hint mt24" style="justify-content:center">${ic('checkc')} Módulo concluído. ${prox?'O próximo módulo foi liberado.':'Você terminou a trilha!'}</div>`
+        :`<div class="suggest mt24" style="text-align:left"><b>${ic('bulb')} Sugestão de reforço</b><div class="mt8" style="font-size:14px">Você teve dificuldade em <b>${errados.join(', ')}</b>. Reveja as aulas desse tema no módulo <b>${esc(m.titulo)}</b> e refaça a prova.</div></div>`}
+      <div class="row mt24" style="justify-content:center">
+        ${aprov?(prox?`<button class="btn btn-brand" onclick="go('c-trilha',{tid:'${tid}'})">Continuar ${ic('aright')}</button>`:`<button class="btn btn-brand" onclick="go('c-boletim')">Ver meu boletim</button>`)
+          :`<button class="btn btn-ghost" onclick="go('c-trilha',{tid:'${tid}'})">Rever aulas</button><button class="btn btn-brand" onclick="startProva('${tid}','${mid}')">${ic('refresh')} Refazer prova</button>`}
+      </div></div></div>`);
+}
+
+/* ============================================================ COLABORADOR · BOLETIM */
+function viewCBoletim(){
+  const c=me();
+  const blocks=DB.trilhas.filter(t=>c.liberadas.includes(t.id)).map(t=>{
+    const linhas=t.modulos.map(m=>{const n=c.notas[m.id];const aprov=n!=null&&n>=m.prova.corte;
+      return `<tr><td><b style="font-weight:600">${esc(m.titulo)}</b></td>
+        <td>${n!=null?`<span class="note" style="color:${aprov?'var(--ok)':'var(--bad)'}">${n.toFixed(1)}</span>`:'<span class="muted">-</span>'}</td>
+        <td>${n==null?'<span class="badge b-neutral">Não iniciada</span>':aprov?`<span class="badge b-ok">${ic('check','ic-sm')} Aprovado</span>`:'<span class="badge b-bad">Refazer</span>'}</td></tr>`;}).join('');
+    const nf=notaFinal(c,t.id);const pct=progresso(c,t.id);
+    return `<div class="card pad mb24" data-brand="${t.cor}">
+      <div class="between mb16"><b style="font-size:17px">${esc(t.nome)}</b><div class="brand-chip">${pct}% concluído</div></div>
+      <table class="tbl" style="box-shadow:none"><thead><tr><th>Módulo</th><th>Nota</th><th>Situação</th></tr></thead><tbody>${linhas}</tbody></table>
+      <div class="between mt16" style="background:var(--brand-soft);padding:14px 18px;border-radius:13px"><b>Nota final da trilha</b><span class="note" style="font-size:24px;color:var(--brand-2)">${nf!=null?nf.toFixed(1):'-'}</span></div></div>`;}).join('');
+  shell('c-boletim',`<div class="topbar"><div><h1>Meu boletim</h1><p class="muted" style="margin-top:4px">Acompanhe suas notas e situação em cada trilha.</p></div></div>${blocks}`);
+}
+
+/* ============================================================ ADMIN · PAINEL */
+function statusColab(c){const ts=c.liberadas;let pm=0;ts.forEach(t=>pm+=progresso(c,t));pm=Math.round(pm/ts.length);
+  if(dificuldades(c).length)return{k:'bad',t:'Travado',d:'d-bad'};
+  if(c.ultimo.includes('12 dias')||pm<25)return{k:'warn',t:'Atenção',d:'d-warn'};
+  if(pm===100)return{k:'ok',t:'Concluído',d:'d-ok'};return{k:'ok',t:'Em dia',d:'d-ok'}}
+function viewAPainel(){
+  const cs=DB.colaboradores.filter(c=>c.id!=='me');const total=cs.length;
+  const med=Math.round(cs.reduce((s,c)=>{const ts=c.liberadas;let p=0;ts.forEach(t=>p+=progresso(c,t));return s+p/ts.length},0)/total);
+  const notas=[];cs.forEach(c=>Object.values(c.notas).forEach(n=>notas.push(n)));
+  const notaMed=notas.length?(notas.reduce((a,b)=>a+b,0)/notas.length).toFixed(1):'-';
+  const travados=cs.filter(c=>statusColab(c).k==='bad').length;
+  const rows=cs.map(c=>{const st=statusColab(c);const ts=c.liberadas;let pm=0;ts.forEach(t=>pm+=progresso(c,t));pm=Math.round(pm/ts.length);
+    const nfs=ts.map(t=>notaFinal(c,t)).filter(n=>n!=null);const nf=nfs.length?(nfs.reduce((a,b)=>a+b,0)/nfs.length).toFixed(1):'-';
+    const ci=DB.colaboradores.indexOf(c);
+    return `<tr class="clk" onclick="go('a-colab',{id:'${c.id}'})">
+      <td><div class="who"><div class="miniava" style="background:${COLORS[ci%COLORS.length]}">${initial(c.nome)}</div><div><b>${esc(c.nome)}</b><span>${esc(c.email)}</span></div></div></td>
+      <td>${ts.map(t=>`<span class="tchip ${t}">${trilha(t).nome}</span>`).join(' ')}</td>
+      <td><span class="barmini"><i style="width:${pm}%"></i></span> <span class="mono" style="font-size:12px">${pm}%</span></td>
+      <td><span class="note">${nf}</span></td><td class="muted" style="font-size:13px">${c.ultimo}</td>
+      <td><span class="badge b-${st.k}"><span class="dot ${st.d}"></span>${st.t}</span></td></tr>`;}).join('');
+  shell('a-painel',`<div class="topbar"><div><h1>Acompanhamento da equipe</h1><p class="muted" style="margin-top:4px">Veja onde cada parceiro está, notas e quem precisa de atenção.</p></div></div>
+    <div class="grid cards-4 mb24">
+      <div class="kpi"><div class="t"><span class="ico" style="background:var(--royal-soft);color:var(--royal)">${ic('users','ic-sm')}</span>Parceiros</div><div class="v">${total}</div></div>
+      <div class="kpi"><div class="t"><span class="ico" style="background:var(--ittv-soft);color:var(--ittv)">${ic('trending','ic-sm')}</span>Conclusão média</div><div class="v">${med}<small>%</small></div></div>
+      <div class="kpi"><div class="t"><span class="ico" style="background:var(--ok-soft);color:var(--ok)">${ic('star','ic-sm')}</span>Nota média</div><div class="v">${notaMed}</div></div>
+      <div class="kpi"><div class="t"><span class="ico" style="background:var(--bad-soft);color:var(--bad)">${ic('alert','ic-sm')}</span>Precisam de atenção</div><div class="v">${travados}</div></div></div>
+    <table class="tbl"><thead><tr><th>Parceiro</th><th>Trilhas</th><th>Progresso</th><th>Nota</th><th>Último acesso</th><th>Situação</th></tr></thead><tbody>${rows}</tbody></table>`);
+}
+function viewAColab(){
+  const c=DB.colaboradores.find(x=>x.id===S.ctx.id);const ci=DB.colaboradores.indexOf(c);const difs=dificuldades(c);
+  const trilhasHTML=c.liberadas.map(tid=>{const t=trilha(tid);const pct=progresso(c,tid);
+    const linhas=t.modulos.map(m=>{const n=c.notas[m.id];const ap=n!=null&&n>=m.prova.corte;
+      return `<tr><td>${esc(m.titulo)}</td><td>${n!=null?`<span class="note" style="color:${ap?'var(--ok)':'var(--bad)'}">${n.toFixed(1)}</span>`:'<span class="muted">-</span>'}</td>
+      <td>${n==null?'<span class="badge b-neutral">Pendente</span>':ap?`<span class="badge b-ok">${ic('check','ic-sm')} Aprovado</span>`:'<span class="badge b-bad">Reprovado</span>'}</td></tr>`;}).join('');
+    return `<div class="card pad mb16" data-brand="${t.cor}"><div class="between mb16"><b style="font-size:16px">${esc(t.nome)}</b><span class="brand-chip">${pct}% concluído</span></div>
+      <table class="tbl" style="box-shadow:none"><thead><tr><th>Módulo</th><th>Nota</th><th>Situação</th></tr></thead><tbody>${linhas}</tbody></table></div>`;}).join('');
+  shell('a-painel',`<div class="topbar"><div><div class="crumb" onclick="go('a-painel')">${ic('aleft','ic-sm')} Acompanhamento</div>
+      <h1 style="display:flex;align-items:center;gap:13px"><div class="miniava" style="width:42px;height:42px;font-size:16px;background:${COLORS[ci%COLORS.length]}">${initial(c.nome)}</div>${esc(c.nome)}</h1>
+      <p class="muted" style="margin-top:4px">${esc(c.email)} · último acesso ${c.ultimo}</p></div></div>
+    ${difs.length?`<div class="suggest mb24"><b>${ic('alert')} Dificuldade identificada</b><div class="mt8" style="font-size:14px">Este parceiro reprovou em <b>${difs.map(d=>d.temas.join(', ')).join('; ')}</b>. A plataforma já sugeriu a ele rever o conteúdo desse tema.</div></div>`:''}
+    ${trilhasHTML}
+    <div class="card pad" data-brand="braz"><div class="sec-title">${ic('message','ic-sm')} Feedback (NPS) deixado pelo parceiro</div>
+      <div class="row" style="gap:18px;flex-wrap:wrap"><div><div style="font-size:30px;font-weight:800" class="mono">${difs.length?'7':'9'}</div><span class="muted" style="font-size:12px">NPS médio das aulas</span></div>
+        <div style="flex:1;min-width:200px;font-size:13.5px;color:#445">"${difs.length?'Achei a prova um pouco difícil, mas os vídeos ajudaram.':'Conteúdo muito claro e direto, gostei do ritmo das aulas.'}"</div></div></div>`);
+}
+
+/* ============================================================ ADMIN · CONTEÚDO */
+function viewAConteudo(){
+  const tid=S.ctx.tid||DB.trilhas[0].id;const t=trilha(tid);
+  const tabs=DB.trilhas.map(x=>`<button class="btn ${x.id===tid?'btn-primary':'btn-ghost'} btn-sm" onclick="go('a-conteudo',{tid:'${x.id}'})">${esc(x.nome)}</button>`).join('');
+  const mods=t.modulos.map((m,idx)=>`<div class="card pad mb16" data-brand="${t.cor}">
+      <div class="between"><div class="row"><span class="tag-soft">Módulo ${idx+1}</span><b style="font-size:16px">${esc(m.titulo)}</b></div>
+        <div class="row"><button class="btn btn-ghost btn-sm" onclick="editProva('${tid}','${m.id}')">${ic('clipboard','ic-sm')} Prova (${m.prova.perguntas.length})</button>
+          <button class="btn btn-ghost btn-sm" onclick="editModulo('${tid}','${m.id}')">${ic('pencil','ic-sm')} Editar</button></div></div>
+      <div class="mod__lessons mt16">${m.aulas.map(a=>`<div class="lrow" onclick="editAula('${tid}','${m.id}','${a.id}')"><div class="lic">${ic('video','ic-sm')}</div><div class="lt"><b>${esc(a.titulo)}</b><span>${a.dur} · ${a.mat.length} PDF · ${a.video?'vídeo enviado':'sem vídeo'}</span></div><div class="chev">${ic('pencil','ic-sm')}</div></div>`).join('')}</div>
+      <button class="addbtn mt16" onclick="editAula('${tid}','${m.id}',null)">${ic('plus','ic-sm')} Adicionar aula a este módulo</button></div>`).join('');
+  shell('a-conteudo',`<div class="topbar"><div><h1>Gerenciar conteúdo</h1><p class="muted" style="margin-top:4px">Cadastre e edite módulos, aulas, vídeos, materiais e provas. Tudo sem depender de ninguém.</p></div>
+      <button class="btn btn-primary" onclick="editModulo('${tid}',null)">${ic('plus')} Novo módulo</button></div>
+    <div class="hint mb24">${ic('bulb')} Esta é a área do administrador. O que você muda aqui aparece na hora para os parceiros. (No protótipo, salva na memória da página para você testar o fluxo.)</div>
+    <div class="row mb24" style="gap:8px;flex-wrap:wrap">${tabs}<button class="btn btn-ghost btn-sm" onclick="novaEmpresa()" style="border-style:dashed">${ic('plus','ic-sm')} Nova empresa</button></div>
+    ${mods||`<div class="empty">Nenhum módulo ainda. Clique em <b>Novo módulo</b> para começar.</div>`}`);
+}
+function closeModal(){const m=$('modal');if(m)m.remove()}
+function openModal(title,body,foot){closeModal();
+  const d=document.createElement('div');d.id='modal';d.className='modal-bg';d.onclick=e=>{if(e.target===d)closeModal()};
+  d.innerHTML=`<div class="modal"><div class="modal__head"><h3>${title}</h3><button class="x" onclick="closeModal()">${ic('x')}</button></div><div class="modal__body">${body}</div><div class="modal__foot">${foot}</div></div>`;
+  document.body.appendChild(d);}
+function field(label,inner,hint){return `<div class="field"><label>${label}</label>${inner}${hint?`<div class="muted" style="font-size:12px;margin-top:5px">${hint}</div>`:''}</div>`}
+
+function editModulo(tid,mid){const m=mid?modulo(tid,mid):null;
+  openModal(m?'Editar módulo':'Novo módulo',field('Título do módulo',`<input class="inp" id="md-tit" value="${m?esc(m.titulo):''}" placeholder="Ex: Ativação de Chip e Planos">`),
+    `${m?`<button class="btn btn-ghost btn-sm" style="margin-right:auto;color:var(--bad)" onclick="delModulo('${tid}','${mid}')">${ic('trash','ic-sm')} Excluir</button>`:''}
+     <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="saveModulo('${tid}','${mid||''}')">Salvar</button>`);}
+function saveModulo(tid,mid){const tit=$('md-tit').value.trim();if(!tit){toast('Dê um título ao módulo');return}
+  const t=trilha(tid);if(mid){modulo(tid,mid).titulo=tit}else{t.modulos.push({id:'m'+Date.now(),titulo:tit,aulas:[],prova:{corte:7,perguntas:[]}})}
+  closeModal();toast('Módulo salvo');go('a-conteudo',{tid});}
+function delModulo(tid,mid){const t=trilha(tid);t.modulos=t.modulos.filter(m=>m.id!==mid);closeModal();toast('Módulo excluído');go('a-conteudo',{tid})}
+
+function editAula(tid,mid,aid){const m=modulo(tid,mid);const a=aid?m.aulas.find(x=>x.id===aid):null;
+  const matList=(a?a.mat:[]).map((x,i)=>`<div class="material" style="margin-bottom:8px"><div class="pic">PDF</div><div class="mt"><b>${esc(x.n)}</b><span>${x.p}</span></div><button class="x" onclick="rmMat('${tid}','${mid}','${aid}',${i})">${ic('x','ic-sm')}</button></div>`).join('');
+  const vid=a&&a.video;
+  openModal(a?'Editar aula':'Nova aula',`
+    ${field('Título da aula',`<input class="inp" id="au-tit" value="${a?esc(a.titulo):''}" placeholder="Ex: Como ativar um chip">`)}
+    ${field('Descrição / texto da aula',`<textarea id="au-desc" rows="3" placeholder="Explique do que se trata a aula">${a?esc(a.desc):''}</textarea>`)}
+    ${field('Vídeo da aula',`<div id="vidwrap">${vid?`<div class="videofile"><div class="vi">${ic('film')}</div><div class="mt" style="flex:1"><b style="font-size:13.5px;display:block">${esc(a.video)}</b><span style="font-size:12px" class="muted">Hospedado na plataforma</span></div><button class="x" onclick="rmVid('${tid}','${mid}','${aid}')">${ic('x','ic-sm')}</button></div>`
+      :`<div class="dropzone" onclick="subirVideo('${tid}','${mid}','${aid||''}')"><div class="dzi">${ic('upload')}</div><b style="font-size:14px">Arraste o vídeo aqui ou clique para enviar</b><div class="muted" style="font-size:12.5px;margin-top:4px">MP4 ou MOV. O vídeo fica hospedado na própria plataforma.</div></div>`}</div>`)}
+    <div class="row" style="gap:12px">
+      <div style="width:140px">${field('Duração',`<input class="inp" id="au-dur" value="${a?esc(a.dur):''}" placeholder="10 min">`)}</div>
+      <div style="flex:1">${field('Material de apoio (PDF)',`<div id="matwrap">${matList||'<span class="muted" style="font-size:13px">Nenhum material ainda.</span>'}</div><button class="addbtn mt8" onclick="addMatMock('${tid}','${mid}','${aid||''}')">${ic('plus','ic-sm')} Anexar PDF</button>`)}</div>
+    </div>`,
+    `${a?`<button class="btn btn-ghost btn-sm" style="margin-right:auto;color:var(--bad)" onclick="delAula('${tid}','${mid}','${aid}')">${ic('trash','ic-sm')} Excluir</button>`:''}
+     <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="saveAula('${tid}','${mid}','${aid||''}')">Salvar aula</button>`);}
+function ensureAula(tid,mid,aid){let m=modulo(tid,mid);let a=aid?m.aulas.find(x=>x.id===aid):null;if(!a){a={id:'a'+Date.now(),titulo:'',desc:'',video:'',dur:'',tema:'Geral',mat:[]};m.aulas.push(a)}return a}
+function subirVideo(tid,mid,aid){const a=ensureAula(tid,mid,aid);a.video='video-aula.mp4';toast('Vídeo enviado');editAula(tid,mid,a.id)}
+function rmVid(tid,mid,aid){modulo(tid,mid).aulas.find(x=>x.id===aid).video='';editAula(tid,mid,aid)}
+function addMatMock(tid,mid,aid){const a=ensureAula(tid,mid,aid);const n=prompt('Nome do PDF (exemplo):','Material de apoio.pdf');if(!n)return;a.mat.push({n:n,p:'1 MB'});editAula(tid,mid,a.id)}
+function rmMat(tid,mid,aid,i){modulo(tid,mid).aulas.find(x=>x.id===aid).mat.splice(i,1);editAula(tid,mid,aid)}
+function saveAula(tid,mid,aid){const tit=$('au-tit').value.trim();if(!tit){toast('Dê um título à aula');return}
+  const a=ensureAula(tid,mid,aid);a.titulo=tit;a.desc=$('au-desc').value.trim();a.dur=$('au-dur').value.trim()||'-';closeModal();toast('Aula salva');go('a-conteudo',{tid})}
+function delAula(tid,mid,aid){const m=modulo(tid,mid);m.aulas=m.aulas.filter(x=>x.id!==aid);closeModal();toast('Aula excluída');go('a-conteudo',{tid})}
+
+function editProva(tid,mid){const m=modulo(tid,mid);
+  const qs=m.prova.perguntas.map((p,i)=>`<div class="card pad mb16" style="box-shadow:none">
+      <div class="between mb6"><b style="font-size:13px;color:var(--royal)">Pergunta ${i+1}</b><button class="x" onclick="rmPergunta('${tid}','${mid}',${i})">${ic('x','ic-sm')}</button></div>
+      <input class="inp" style="font-weight:600;margin-bottom:10px" value="${esc(p.e)}" onchange="setPergEnun('${tid}','${mid}',${i},this.value)" placeholder="Enunciado da pergunta">
+      ${p.o.map((op,j)=>`<div class="row" style="margin-bottom:7px;gap:9px"><input type="radio" name="cor${i}" ${p.c===j?'checked':''} onchange="setCorreta('${tid}','${mid}',${i},${j})" style="width:18px;height:18px;accent-color:var(--ok)"><input class="inp" value="${esc(op)}" onchange="setOpc('${tid}','${mid}',${i},${j},this.value)"></div>`).join('')}
+      <div class="muted" style="font-size:12px;margin-top:4px">Marque o círculo na alternativa correta.</div></div>`).join('');
+  openModal(`Prova · ${esc(m.titulo)}`,`
+    <div class="row between mb16" style="background:var(--bg);padding:12px 16px;border-radius:12px"><b style="font-size:14px">Nota mínima para aprovar</b>
+      <input id="pv-corte" type="number" min="0" max="10" step="0.5" value="${m.prova.corte}" class="mono" style="width:80px;padding:9px;border:1.5px solid var(--line);border-radius:10px;text-align:center;font-weight:800"></div>
+    <div id="qlist">${qs||'<div class="empty" style="padding:24px">Nenhuma pergunta ainda.</div>'}</div>
+    <button class="addbtn" onclick="addPergunta('${tid}','${mid}')">${ic('plus','ic-sm')} Adicionar pergunta</button>`,
+    `<button class="btn btn-ghost" onclick="closeModal()">Fechar</button><button class="btn btn-primary" onclick="saveCorte('${tid}','${mid}')">Salvar prova</button>`);}
+function setPergEnun(t,m,i,v){modulo(t,m).prova.perguntas[i].e=v}
+function setOpc(t,m,i,j,v){modulo(t,m).prova.perguntas[i].o[j]=v}
+function setCorreta(t,m,i,j){modulo(t,m).prova.perguntas[i].c=j}
+function rmPergunta(t,m,i){modulo(t,m).prova.perguntas.splice(i,1);editProva(t,m)}
+function addPergunta(t,m){modulo(t,m).prova.perguntas.push({e:'',o:['','',''],c:0,tema:'Geral'});editProva(t,m)}
+function saveCorte(t,m){const v=parseFloat($('pv-corte').value);modulo(t,m).prova.corte=isNaN(v)?7:v;closeModal();toast('Prova salva');go('a-conteudo',{tid:t})}
+function novaEmpresa(){const n=prompt('Nome da nova empresa/trilha:');if(!n)return;DB.trilhas.push({id:'e'+Date.now(),nome:n,cor:'braz',desc:'Nova trilha de treinamento.',modulos:[]});toast('Empresa criada');go('a-conteudo',{tid:DB.trilhas[DB.trilhas.length-1].id})}
+
+/* ============================================================ ADMIN · COLABORADORES */
+function viewAColaboradores(){
+  const cs=DB.colaboradores.filter(c=>c.id!=='me');
+  const rows=cs.map(c=>{const ci=DB.colaboradores.indexOf(c);
+    const toggles=DB.trilhas.map(t=>{const on=c.liberadas.includes(t.id);
+      return `<button class="tchip ${t.id==='ittv'?'ittv':'braz'}" style="cursor:pointer;border:1.5px solid ${on?'transparent':'var(--line)'};opacity:${on?1:.45}" onclick="toggleAcesso('${c.id}','${t.id}')">${on?ic('check','ic-sm'):''}${esc(t.nome)}</button>`}).join(' ');
+    return `<tr><td><div class="who"><div class="miniava" style="background:${COLORS[ci%COLORS.length]}">${initial(c.nome)}</div><div><b>${esc(c.nome)}</b><span>${esc(c.email)}</span></div></div></td>
+      <td>${toggles}</td><td class="muted" style="font-size:13px">${c.ultimo}</td></tr>`;}).join('');
+  shell('a-colaboradores',`<div class="topbar"><div><h1>Parceiros e acessos</h1><p class="muted" style="margin-top:4px">Libere para cada parceiro as trilhas que ele pode acessar, conforme o fechamento.</p></div>
+      <button class="btn btn-primary" onclick="toast('Abre o cadastro de novo parceiro')">${ic('plus')} Novo parceiro</button></div>
+    <div class="hint mb24">${ic('bulb')} Clique numa empresa para <b>liberar ou bloquear</b> o acesso daquele parceiro. É assim que o conteúdo fica "liberado conforme o fechamento".</div>
+    <table class="tbl"><thead><tr><th>Parceiro</th><th>Trilhas liberadas (clique para alternar)</th><th>Último acesso</th></tr></thead><tbody>${rows}</tbody></table>`);
+}
+function toggleAcesso(cid,tid){const c=DB.colaboradores.find(x=>x.id===cid);if(c.liberadas.includes(tid))c.liberadas=c.liberadas.filter(x=>x!==tid);else c.liberadas.push(tid);go('a-colaboradores');toast('Acesso atualizado')}
+
+/* ============================================================ NPS */
+function npsModal(tipo,onDone){let val=null;closeModal();
+  const d=document.createElement('div');d.id='modal';d.className='modal-bg';
+  d.innerHTML=`<div class="modal" style="max-width:470px" data-brand="braz"><div class="modal__body">
+      <h3 style="font-size:18px;font-weight:800">${tipo==='prova'?'Como foi a prova?':'O que achou desta aula?'}</h3>
+      <div class="muted" style="font-size:13px;margin:4px 0 18px">De 0 a 10, o quanto este conteúdo te ajudou a aprender?</div>
+      <div class="nps__scale" id="npsScale">${Array.from({length:11},(_,i)=>`<button onclick="window.__nps(${i})" data-v="${i}">${i}</button>`).join('')}</div>
+      <div class="nps__legend"><span>Não ajudou</span><span>Ajudou muito</span></div>
+      <textarea class="mt16" rows="2" placeholder="Quer comentar algo? (opcional)"></textarea>
+    </div><div class="modal__foot"><button class="btn btn-brand" onclick="window.__npsSend()">Enviar e continuar</button></div></div>`;
+  document.body.appendChild(d);
+  window.__nps=v=>{val=v;document.querySelectorAll('#npsScale button').forEach(b=>{const bv=+b.dataset.v;b.classList.toggle('sel',bv===v);b.style.background=bv===v?(v<=6?'var(--bad)':v<=8?'var(--warn)':'var(--ok)'):'#fff';b.style.borderColor=bv===v?'transparent':'var(--line)'})};
+  window.__npsSend=()=>{closeModal();if(val!=null)toast('Obrigado pelo feedback');onDone&&onDone()};
+}
+
+/* ============================================================ ROUTER */
+function render(){switch(S.view){
+  case 'login':return renderLogin();
+  case 'c-home':return viewCHome();
+  case 'c-trilha':return viewCTrilha();
+  case 'c-aula':return viewCAula();
+  case 'c-prova':return viewCProva();
+  case 'c-result':return viewCResult();
+  case 'c-boletim':return viewCBoletim();
+  case 'a-painel':return viewAPainel();
+  case 'a-colab':return viewAColab();
+  case 'a-conteudo':return viewAConteudo();
+  case 'a-colaboradores':return viewAColaboradores();
+  default:return renderLogin();}}
+render();
+</script>
+</body>
+</html>
